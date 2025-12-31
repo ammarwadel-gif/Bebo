@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع حبيبة - عالمنا السري 💖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6b8b;
+            --secondary: #ff4d8d;
+            --accent: #ffd166;
+            --light: #fff5f7;
+            --dark: #d63384;
+            --success: #ff8fab;
+            --neon-pink: #ff00ff;
+            --neon-blue: #ff9ebb;
+            --neon-green: #ffb6c1;
+            --pink-light: #ffebf3;
+            --pink-medium: #ffcce0;
+            --pink-dark: #ff66a3;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffebf3 0%, #ffe6f7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #8a3a62;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* أنماط النيون والأنيميشن */
+        .neon-text {
+            text-shadow: 
+                0 0 5px var(--neon-pink),
+                0 0 10px var(--neon-pink),
+                0 0 15px var(--neon-pink),
+                0 0 20px var(--neon-blue),
+                0 0 35px var(--neon-blue);
+            animation: neon-pulse 2s infinite alternate;
+        }
+        
+        @keyframes neon-pulse {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink); }
+            to { box-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-blue); }
+        }
+        
+        /* صفحة كلمة المرور */
+        .password-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark) 0%, #ff66a3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s;
+        }
+        
+        .password-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 0 40px rgba(255, 107, 139, 0.6);
+            border: 3px solid rgba(255, 255, 255, 0.25);
+        }
+        
+        .password-box h2 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 32px;
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            border: 3px solid var(--neon-pink);
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 20px;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+        
+        .password-input:focus {
+            outline: none;
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+        
+        .password-btn {
+            background: linear-gradient(to right, #ff4d8d, #ff66a3);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        
+        .password-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px var(--neon-pink);
+        }
+        
+        .password-hint {
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        
+        /* الهيدر */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title {
+            font-size: 4rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(45deg, #ff4d8d, #ff66a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 10%;
+            width: 80%;
+            height: 7px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+        
+        /* الرسائل */
+        .messages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 141, 0.15);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 107, 139, 0.25);
+        }
+        
+        .message-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(255, 77, 141, 0.25);
+        }
+        
+        .message-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 7px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .message-content {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #8a3a62;
+            text-align: justify;
+        }
+        
+        .message-emoji {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        /* قسم الصور */
+        .images-section {
+            margin: 70px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 7px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 5px;
+        }
+        
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .image-item {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+            transition: all 0.4s;
+        }
+        
+        .image-item:hover {
+            transform: scale(1.07) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+        
+        .image-item:hover img {
+            transform: scale(1.15);
+        }
+        
+        .image-label {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(214, 51, 132, 0.9), transparent);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* الأزرار */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+        
+        .secret-btn, .love-btn {
+            background: linear-gradient(135deg, var(--neon-pink) 0%, #ff66a3 100%);
+            color: white;
+            border: none;
+            padding: 22px 60px;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 2px;
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.5);
+            min-width: 250px;
+        }
+        
+        .love-btn {
+            background: linear-gradient(135deg, #ff66a3 0%, #ff8fab 100%);
+        }
+        
+        .secret-btn:hover, .love-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 35px rgba(255, 0, 255, 0.7);
+        }
+        
+        .secret-btn::after, .love-btn::after {
+            content: "🔥✨💖";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .secret-btn:hover::after, .love-btn:hover::after {
+            opacity: 0.8;
+        }
+        
+        /* قسم الهابي سري */
+        .happy-secret {
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.15) 0%, rgba(255, 204, 224, 0.15) 100%);
+            border-radius: 35px;
+            padding: 50px;
+            margin: 70px 0;
+            border: 3px solid rgba(255, 107, 139, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .happy-secret::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+            background-size: 25px 25px;
+            animation: moveBackground 25s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(30px, 30px) rotate(360deg); }
+        }
+        
+        .secret-title {
+            text-align: center;
+            font-size: 3.2rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0px var(--accent);
+            font-weight: 900;
+        }
+        
+        .secret-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        
+        .secret-item {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            border: 2px solid rgba(255, 107, 139, 0.2);
+        }
+        
+        .secret-item:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+        }
+        
+        .secret-item h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.7rem;
+            border-bottom: 3px dashed var(--accent);
+            padding-bottom: 15px;
+        }
+        
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, var(--dark) 0%, #ff4d8d 100%);
+            color: white;
+            margin-top: 80px;
+            border-radius: 40px 40px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-hearts {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .special-message {
+            font-size: 2.2rem;
+            margin: 25px 0;
+            color: var(--accent);
+            text-shadow: 0 0 15px rgba(255, 209, 102, 0.6);
+            font-weight: 700;
+        }
+        
+        .name-highlight {
+            color: #ffeb3b;
+            font-weight: bold;
+            font-size: 2.8rem;
+            text-shadow: 0 0 15px #ffeb3b;
+            display: block;
+            margin-top: 15px;
+            animation: glow 2s infinite alternate;
+        }
+        
+        /* العناصر المتحركة */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 28px;
+            color: var(--primary);
+            opacity: 0.7;
+            animation: float-heart 20s linear infinite;
+        }
+        
+        @keyframes float-heart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* تأثير البلور */
+        .blur-effect {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        /* الأنيميشن عند التمرير */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* الموسيقى والتحكم */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 15px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 2px solid var(--primary);
+        }
+        
+        .music-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--primary);
+        }
+        
+        .volume-control {
+            width: 100px;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .secret-btn, .love-btn {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .secret-title {
+                font-size: 2.5rem;
+            }
+            
+            .message-card, .secret-item {
+                padding: 25px;
+            }
+            
+            .password-box {
+                padding: 40px 25px;
+            }
+            
+            .music-player {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .message-content {
+                font-size: 1.1rem;
+            }
+            
+            .music-player {
+                flex-direction: column;
+                width: 60px;
+                padding: 15px 10px;
+            }
+            
+            .volume-control {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة كلمة المرور -->
+    <div class="password-page" id="passwordPage">
+        <div class="password-box float-animation">
+            <h2 class="neon-text">🔐 مرحباً بحبيبتي! 🔐</h2>
+            <p style="color: white; margin-bottom: 25px; font-size: 20px;">هذا الموقع مخصص لكِ فقط.. أدخلي كلمة المرور الخاصة بكِ</p>
+            <input type="password" class="password-input" id="passwordInput" placeholder="أدخلي كلمة المرور هنا...">
+            <button class="password-btn" id="passwordBtn">دخول إلى عالمنا 💖</button>
+            <p class="password-hint">تلميح: كلمة المرور هي تاريخ مميز لنا 💑 (31/3/2010)</p>
+        </div>
+    </div>
+    
+    <!-- المحتوى الرئيسي (يظهر بعد إدخال كلمة المرور) -->
+    <div class="main-content" id="mainContent" style="display: none;">
+        <!-- القلوب الطائرة -->
+        <div class="floating-hearts" id="floatingHearts"></div>
+        
+        <!-- مشغل الموسيقى -->
+        <div class="music-player" id="musicPlayer">
+            <button class="music-btn" id="playBtn">▶️</button>
+            <button class="music-btn" id="pauseBtn">⏸️</button>
+            <input type="range" min="0" max="100" value="50" class="volume-control" id="volumeControl">
+        </div>
+        
+        <!-- الهيدر -->
+        <header>
+            <h1 class="title heartbeat">موقع حبيبة 💖</h1>
+            <p class="subtitle">أغلى من روحي وأعزّ من عيني 🌹</p>
+            <div class="message-emoji">
+                🫂💍🌹✨🥰😍💖👑🔥
+            </div>
+        </header>
+        
+        <div class="container">
+            <!-- الرسائل -->
+            <div class="messages-container">
+                <!-- الرسالة 1 -->
+                <div class="message-card fade-in">
+                    <div class="message-content">
+                        يا ست الحسن يا ملكة قلبي وأغلى من روحي 💖👑
+                        والله يا حبيبتي كل يوم بشوف فيكي حاجة تخليني أموت فيكي أكتر.. حبك نار جوا قلبي عمرها ما هتطفي 🔥🥵
+                        إنتي ملكش غيري.. ده قلبي مسجون بين إيديكي وعينيكي وملوش مفر غير حبك 😌💍
+                    </div>
+                    <div class="message-emoji">💖🔥👑</div>
+                </div>
+                
+                <!-- الرسالة 2 -->
+                <div class="message-card fade-in">
+                    <div class="message-content">
+                        يا قمر السما اللي نزل على قلبي وحكمه 👑💖
+                        واللي مخلي حياتي نار عشق وجنون مستحيل يطفي ناره 🔥🫂
+                        والله يا حبيبتي، أنا بكلمك من قلب مش قادر ينساكِ ثانية واحدة..
+                    </div>
+                    <div class="message-emoji">🌙✨🔥</div>
+                </div>
+                
+                <!-- الرسالة 3 -->
+                <div class="message-card fade-in">
+                    <div class="message-content">
+                        يا قلب ملكي.. يا سَكن روحي.. 💕
+                        من الآخر وبكل وضوح: أنا قسم ونص ميثاق بيني وبين ربنا إني أحميكي، وأسعدك، وأكون سترك وأمانك طول حياتي. ❤️‍🩹
+                    </div>
+                    <div class="message-emoji">💕🤲❤️</div>
+                </div>
+                
+                <!-- الرسالة 4 -->
+                <div class="message-card fade-in">
+                    <div class="message-content">
+                        يا ناري 🔥 يا حياتي كلها 💖 يا اللي مخليني مجنون فيكي 😵‍💫
+                        إنتي: ملكتي 👑، مستحيل أتخلى عنك ❌، مستحيل أسمع إن حد آذاك ⚔️
+                    </div>
+                    <div class="message-emoji">🔥👑⚔️</div>
+                </div>
+            </div>
+            
+            <!-- قسم الصور الجديد -->
+            <div class="images-section">
+                <h2 class="section-title fade-in">ذكرياتنا الجميلة 📸💕</h2>
+                <div class="images-grid">
+                    <!-- صورتان مرتبكتان -->
+                    <div class="image-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="مرتبكين معاً" onerror="this.src='https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=1000'">
+                        <div class="image-label">مرتبكين معاً 💑</div>
+                    </div>
+                    
+                    <div class="image-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="ضحك ومرح" onerror="this.src='https://images.pexels.com/photos/3772506/pexels-photo-3772506.jpeg?auto=compress&cs=tinysrgb&w=1000'">
+                        <div class="image-label">ضحك ومرح 😂</div>
+                    </div>
+                    
+                    <!-- اتنين ماسكين ايد بعض علي البحر -->
+                    <div class="image-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="علي البحر" onerror="this.src='https://images.pexels.com/photos/207962/pexels-photo-207962.jpeg?auto=compress&cs=tinysrgb&w=1000'">
+                        <div class="image-label">علي البحر 🌊</div>
+                    </div>
+                    
+                    <div class="image-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="ايد في ايد" onerror="this.src='https://images.pexels.com/photos/1624076/pexels-photo-1624076.jpeg?auto=compress&cs=tinysrgb&w=1000'">
+                        <div class="image-label">ايد في ايد 🤝</div>
+                    </div>
+                    
+                    <!-- اتنين بيرقصوا -->
+                    <div class="image-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="نرقص سوا" onerror="this.src='https://images.pexels.com/photos/3772509/pexels-photo-3772509.jpeg?auto=compress&cs=tinysrgb&w=1000'">
+                        <div class="image-label">نرقص سوا 💃🕺</div>
+                    </div>
+                    
+                    <div class="image-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="حب وحنان" onerror="this.src='https://images.pexels.com/photos/1580271/pexels-photo-1580271.jpeg?auto=compress&cs=tinysrgb&w=1000'">
+                        <div class="image-label">حب وحنان ❤️</div>
+                    </div>
+                    
+                    <!-- صور إضافية -->
+                    <div class="image-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="بوس واحضان" onerror="this.src='https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=1000'">
+                        <div class="image-label">بوس واحضان 💋</div>
+                    </div>
+                    
+                    <div class="image-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="بيت وأسرة" onerror="this.src='https://images.pexels.com/photos/1595385/pexels-photo-1595385.jpeg?auto=compress&cs=tinysrgb&w=1000'">
+                        <div class="image-label">بيت وأسرة 🏡</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الأزرار -->
+            <div class="buttons-container">
+                <button class="secret-btn glow" id="secretBtn">
+                    رسالة سرية جداً 💌✨
+                </button>
+                
+                <button class="love-btn glow" id="loveBtn">
+                    الحب كله ❤️🌹
+                </button>
+            </div>
+            
+            <!-- قسم الهابي سري -->
+            <div class="happy-secret fade-in">
+                <h2 class="secret-title neon-text">💖 الهَابي سَري الحصري 💖</h2>
+                <div class="secret-content">
+                    <div class="secret-item">
+                        <h3>🌙✨ الرَمْز والمعنى</h3>
+                        <p>"قمر ليلي دايماً بينور، وحياة جديدة ابتدت لما دخلت قلبي"</p>
+                        <div class="message-emoji">🌙✨🫂💖</div>
+                    </div>
+                    
+                    <div class="secret-item">
+                        <h3>🔢 الكود السري</h3>
+                        <p style="font-size: 2.5rem; text-align: center; font-weight: bold; color: #ff4d8d;">4782✨🫂💖</p>
+                        <p>الأرقام دول تاريخ أول يوم حسيت فيه إني عايش معاكي، والإيموجيات دول قلبي وهو بيحضنك</p>
+                    </div>
+                    
+                    <div class="secret-item">
+                        <h3>📝 تفسير الأرقام</h3>
+                        <p><strong>4</strong> → أركان سعادتي: (أنتي + ضحكتك + حضنك + نظراتك)</p>
+                        <p><strong>7</strong> → أيام الأسبوع كلها فرح علشانكِ موجودة فيها</p>
+                        <p><strong>8</strong> → شكل الإتنين لما يدوروا حول بعض للأبد (∞)</p>
+                        <p><strong>2</strong> → أنا وأنتي.. اتنين بس.. ومفيش تالت</p>
+                    </div>
+                    
+                    <div class="secret-item">
+                        <h3>🤫 الوعد السري</h3>
+                        <p>مش هتضطري تطلبي حضن.. لما تبصي ليّ بعينكِ وتلمحي 🫂💖 في رسالتي.. هكون هناك.. أحضنكِ من غير ما تتكلمي كلمة واحدة</p>
+                        <div class="message-emoji">🤫❤️🫂</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- الفوتر -->
+        <footer class="fade-in">
+            <div class="footer-hearts">💖💖💖💖💖</div>
+            <p>هذا الموقع مخصص لكِ وحدكِ يا أغلى إنسان في حياتي</p>
+            <p class="special-message">كل كلمة هنا نابعة من أعماق قلبي</p>
+            <p>مكتوب بإختصار.. ولكن بحب لا ينتهي</p>
+            <span class="name-highlight">حبيبة 💖</span>
+            <p style="margin-top: 30px; font-size: 16px; opacity: 0.9;">العام الجديد 2026 سيحمل لنا أجمل الذكريات معاً ✨</p>
+            <p style="margin-top: 15px; font-size: 14px; opacity: 0.7;">مع كل الحب.. أسير وعمّار ❤️</p>
+        </footer>
+    </div>
+
+    <!-- الصوتيات -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-125.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="voiceMessage" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // إنشاء القلوب الطائرة
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const heartCount = 80;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = ['💖', '💕', '💗', '💓', '💞', '💝'][Math.floor(Math.random() * 6)];
+                
+                // حجم عشوائي
+                const size = Math.random() * 25 + 20;
+                heart.style.fontSize = `${size}px`;
+                
+                // لون عشوائي
+                const colors = ['#ff6b8b', '#ff4d8d', '#ff66a3', '#ff8fab', '#ff00ff', '#ff9ebb'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.color = color;
+                
+                // مواضع عشوائية وتأخيرات
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 20}s`;
+                heart.style.animationDuration = `${20 + Math.random() * 20}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+        
+        // التحقق من كلمة المرور
+        const passwordPage = document.getElementById('passwordPage');
+        const mainContent = document.getElementById('mainContent');
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordBtn = document.getElementById('passwordBtn');
+        const secretBtn = document.getElementById('secretBtn');
+        const loveBtn = document.getElementById('loveBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const voiceMessage = document.getElementById('voiceMessage');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const volumeControl = document.getElementById('volumeControl');
+        const musicPlayer = document.getElementById('musicPlayer');
+        
+        // كلمات المرور المقبولة
+        const validPasswords = [
+            "Habiba",
+            "Habibty",
+            "Aweyyy",
+            "31/3/2010",
+            "Habiba Habibty Awyyy 31/3/2010"
+        ];
+        
+        // إضافة الحدث لزر كلمة المرور
+        passwordBtn.addEventListener('click', function() {
+            const input = passwordInput.value.trim();
+            
+            if (validPasswords.includes(input)) {
+                // كلمة المرور صحيحة
+                passwordPage.style.opacity = '0';
+                
+                // تشغيل الرسالة الصوتية
+                setTimeout(() => {
+                    speakText("Love you habibty so much");
+                }, 300);
+                
+                setTimeout(() => {
+                    passwordPage.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    createFloatingHearts();
+                    initScrollAnimations();
+                    
+                    // تشغيل الموسيقى بعد تأخير قصير
+                    setTimeout(() => {
+                        bgMusic.volume = 0.5;
+                        bgMusic.play().catch(e => console.log("الموسيقى تنتظر تفاعل المستخدم"));
+                    }, 1000);
+                }, 800);
+                
+                // تشغيل مؤثرات
+                confettiEffect();
+            } else {
+                // كلمة المرور خاطئة
+                passwordInput.style.borderColor = 'red';
+                passwordInput.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    passwordInput.style.animation = '';
+                }, 500);
+                
+                // تلميح
+                alert('كلمة المرور غير صحيحة! تلميح: تاريخ مميز لنا 💑 (31/3/2010)');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+        
+        // دالة النطق بالرسالة الصوتية
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.2;
+                utterance.volume = 1;
+                
+                // اختيار صوت أنثوي إذا كان متاحاً
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => 
+                    voice.lang.includes('en') && voice.name.toLowerCase().includes('female')
+                );
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                // إذا لم يكن Web Speech API مدعوماً، تشغيل صوت بديل
+                voiceMessage.play().catch(e => console.log("الصوت يحتاج تفاعل المستخدم"));
+            }
+        }
+        
+        // التحكم بالموسيقى
+        playBtn.addEventListener('click', function() {
+            bgMusic.play();
+        });
+        
+        pauseBtn.addEventListener('click', function() {
+            bgMusic.pause();
+        });
+        
+        volumeControl.addEventListener('input', function() {
+            bgMusic.volume = this.value / 100;
+        });
+        
+        // إخفاء مشغل الموسيقى في البداية
+        musicPlayer.style.display = 'none';
+        
+        // إظهار مشغل الموسيقى بعد دخول الموقع
+        setTimeout(() => {
+            if (mainContent.style.display === 'block') {
+                musicPlayer.style.display = 'flex';
+            }
+        }, 2000);
+        
+        // السماح بالدخول عند الضغط على زر Enter
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                passwordBtn.click();
+            }
+        });
+        
+        // تأثير الكونفيتي
+        function confettiEffect() {
+            const confettiCount = 200;
+            const colors = ['#ff6b8b', '#ff4d8d', '#ff66a3', '#ff8fab', '#ff00ff', '#ff9ebb'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = ['💖', '✨', '🥰', '😍', '🌹', '🫂', '💕', '💗'][Math.floor(Math.random() * 8)];
+                confetti.style.position = 'fixed';
+                confetti.style.fontSize = `${Math.random() * 25 + 15}px`;
+                confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = '-50px';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.opacity = '0.9';
+                
+                document.body.appendChild(confetti);
+                
+                // أنيميشن سقوط
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 4000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // إزالة الكونفيتي بعد الانتهاء
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+        
+        // الزر السري
+        secretBtn.addEventListener('click', function() {
+            const secretPassword = prompt("🔐 هذه الرسالة سرية للغاية! أدخلي كلمة المرور الخاصة بها:");
+            
+            if (secretPassword === "Aser Ammar") {
+                // كلمة المرور صحيحة - عرض الرسالة السرية
+                const secretMessage = `
+                💌✨ مُسَــــــــــــــــــــــــــــــــــــــــــــــــــــــــج الحُـــــــــــــــــــــــــــــــب ✨💌
+
+يا أغلى من روحي وأعزّ من عيني.. يا الهَـــــــــــــدية اللي مكنش في قدري أستحقها،
+لكن ربي كرمني بيكي.. فبقيتُ أغنى الناس وأسعدها..🥹💖
+
+---
+
+🌷 عن الحب:
+حبك في قلبي مش مجرد شعور.. هو أكتر من كوني أعيش..
+هو أنني أراني في عينيكِ كل معاني السَّكِينة.. وألمس في وجودكِ كل أسرار الطمأنينة..
+وكل يوم بيعدي.. بكتشف إن قلبي أوسع مما كنت أتخيل.. عشان يتسع ليكِ أكتر.. وأكتر..❤️‍🔥
+
+---
+
+🤲🏼 عن الحنان:
+إيداي هتكونا بِطانية دافيا تحميكي من أي برد..
+وصدري هيكون ملجأكِ الآمِن يوم ما تحسي بالتعب..
+وههزكِ في حضني وأهمس في ودنك:
+"أنتِ حياتي كلها.. وفرحي كله.. ونعيم قلبي اللي ما يتوصفش"..🫂💤
+
+---
+
+🛡️ عن الحماية:
+محدش.. ولا حاجة.. ولا حتى صُدفة.. هتقدر توصل لكِ وتؤذيكي…
+
+أنا سورك اللي ما يتعداش، وحصْنك اللي ما يتكسَّرش، وسيفكِ اللي هيقطع أي شر هيقرب منكِ..
+خليكي متأكدة.. مهما كان اللي حواليكي.. أنا هناك.. باصص عليكي.. حاميَكِ.. وبيدي على قلبكِ..❤️‍🩹
+
+---
+
+🏡 عن البيت اللي بنبنيه:
+البيت مش أربعة حيطان وأثاث.. البيت هو إنتي..
+هو ضحكتكِ اللي بتنور الصباح، وقهوتكِ اللي بتبخ في الشتا،
+وهدوءكِ اللي بيجي مع الليل، وأحلامكِ اللي بنحلمها سوا..
+هنبني عالمنا الخاص.. مليان ذكريات حلوة.. وضحكات طفولية.. وأمان ما بعده أمان..🏠💕
+
+---
+
+👶 عن العيال اللي هنجيبهم:
+هشوف في عيونهم نور عينيكي، وضحكة بوكاكي، وطبعكِ الحلو..
+هنربيهم على الحب والاحترام والأخلاق، ونتفرج عليهم وهم بيكبروا في بيت مليان حنان..
+ونقعد لهم قبل النوم نحكيلهم قصة حب ماماهم وباباهم، وقصة إن الحب الحقيقي عمره ما بينتهي..👨‍👩‍👧‍👦✨
+
+---
+
+وفي الآخر..
+أنا مش هقول "بحبك" وكفاية..
+هقول: "إنتي ملكش غيري.. وإنتي في قلبي مكان ما حدش ياخده غيركِ..
+وإنتي مش هتخرجي من حياتي.. وإحنا لبعض لينا الآخِر"..
+
+حبكِ في قلبي أكبر من أي كلمة.. وأعمق من أي بحر.. وأجمل من أي حكاية..❤️‍🔥
+
+خُــــــــــــــــــــــــــــــــــــــــــــــــــلِص:
+قلبك اللي يديته ليكي.. وعينيكي اللي عمرها ما هتشوف غير جمالكِ..
+وإيديا اللي هتكون في إيديكي طول الطريق.. وإحنا اللي هنفضل مع بعض.. للأبد..🫂💍
+
+مفيش آخر..
+لأن دينا كله ليكي..❤️‍🔥👑
+                `;
+                
+                // إنشاء نافذة عرض الرسالة السرية
+                const secretWindow = document.createElement('div');
+                secretWindow.style.position = 'fixed';
+                secretWindow.style.top = '0';
+                secretWindow.style.left = '0';
+                secretWindow.style.width = '100%';
+                secretWindow.style.height = '100%';
+                secretWindow.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
+                secretWindow.style.zIndex = '10000';
+                secretWindow.style.display = 'flex';
+                secretWindow.style.justifyContent = 'center';
+                secretWindow.style.alignItems = 'center';
+                secretWindow.style.padding = '20px';
+                
+                const secretContent = document.createElement('div');
+                secretContent.style.backgroundColor = 'rgba(255, 77, 141, 0.97)';
+                secretContent.style.color = 'white';
+                secretContent.style.padding = '50px';
+                secretContent.style.borderRadius = '25px';
+                secretContent.style.maxWidth = '850px';
+                secretContent.style.maxHeight = '85vh';
+                secretContent.style.overflowY = 'auto';
+                secretContent.style.boxShadow = '0 0 60px rgba(255, 0, 255, 0.8)';
+                secretContent.style.border = '4px solid rgba(255, 255, 255, 0.3)';
+                secretContent.style.fontSize = '20px';
+                secretContent.style.lineHeight = '1.9';
+                secretContent.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 40px;">
+                        <h2 style="color: #ffd166; font-size: 3rem; margin-bottom: 15px; text-shadow: 0 0 10px #ffd166;">💖 الرسالة السرية 💖</h2>
+                        <div style="font-size: 3rem; margin: 25px 0;">🫂🤫💌</div>
+                    </div>
+                    <div style="white-space: pre-line;">${secretMessage}</div>
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button id="closeSecret" style="background: linear-gradient(to right, #ff4d8d, #ff66a3); color: white; border: none; padding: 18px 50px; border-radius: 50px; font-size: 20px; cursor: pointer; font-weight: bold;">إغلاق الرسالة ✨</button>
+                    </div>
+                `;
+                
+                secretWindow.appendChild(secretContent);
+                document.body.appendChild(secretWindow);
+                
+                // إغلاق الرسالة السرية
+                document.getElementById('closeSecret').addEventListener('click', function() {
+                    document.body.removeChild(secretWindow);
+                    // تأثير إضافي عند إغلاق الرسالة
+                    for(let i = 0; i < 30; i++) {
+                        setTimeout(() => {
+                            confettiEffect();
+                        }, i * 100);
+                    }
+                });
+                
+            } else {
+                alert("❌ كلمة المرور غير صحيحة! هذه الرسالة سرية للغاية.");
+            }
+        });
+        
+        // زر "الحب كله"
+        loveBtn.addEventListener('click', function() {
+            const loveMessage = `
+            🌟✨ **رسالة الحب الكامل والمستقبل الجميل** ✨🌟
+            
+            يا حبيبتي الغالية،
+            
+            المستقبل بين إيدينا زي لوحة فنية جميلة، وكل يوم هنضيف عليها ألوان جديدة من الحب والسعادة:
+            
+            🏡 **عن بيتنا الحلم:**
+            - بيت كبير فيه غرفة كبيرة ليكي تخزني فيه كل أحلامك
+            - مطبخ ضخم هنعمل فيه أكلاتنا المفضلة سوا
+            - حديقة صغيرة نزرع فيها ورد وريحان ونقعد فيها كل مساء
+            - غرفة ألعاب للعيال مليانة فرح وضحك
+            
+            👨‍👩‍👧‍👦 **عن عيالنا:**
+            - أول ولد هنسميه "يوسف" عشان يكون وسيم وذكي زيك
+            - أول بنت هنسميها "سارة" عشان تكون جميلة وطيبة زيك
+            - هنربيهم على الحب والاحترام والأخلاق الحميدة
+            - هنخليهم أحسن نسخة منّا، وأحلى منّا كمان
+            
+            ✈️ **عن أسفارنا:**
+            - رحلة علي البحر في الصيف
+            - سفر لمدينة الملاهي في الشتاء
+            - زيارة لأماكن تاريخية علشان نتعلم ونستمتع سوا
+            - نعمل رحلات برية وننام في خيمة تحت النجوم
+            
+            💼 **عن أحلامنا:**
+            - مشروع صغير نشتغل عليه سوا
+            - دراسة مجالات جديدة علشان نطور من نفسنا
+            - مساعدة الناس المحتاجين علشان نكسب بركة في حياتنا
+            - بناء ذكرى جميلة نفتخر بيها قدام أولادنا
+            
+            🌈 **عن سعادتنا:**
+            - صباحات ضحك على الفطار
+            - ليالي سهر وحكي وقرب
+            - أيام عطل نستريح فيها ونتمتع بوجود بعض
+            - لحظات صمت بنعرف فيها إننا مش محتاجين كلام علشان نفهم بعض
+            
+            وأهم حاجة...
+            كل الخطط دي، كل الأحلام دي، كل المستقبل ده...
+            مش هيكون له أي معنى من غيركِ...
+            
+            إنتي البداية والنهاية، إنتي الحلم والحقيقة، إنتي كل شيء...
+            
+            أحبكِ أكتر من أي حاجة في الدنيا...
+            وأتطلع لكل ثانية هتقضيها معاكي في المستقبل...
+            
+            مع كل الحب والتفاؤل بالمستقبل الجميل اللي بانتظرنا 💖✨
+            
+            حبيبي الدائم لكِ...
+            🫂💍🌹
+            `;
+            
+            // إنشاء نافذة عرض رسالة الحب
+            const loveWindow = document.createElement('div');
+            loveWindow.style.position = 'fixed';
+            loveWindow.style.top = '0';
+            loveWindow.style.left = '0';
+            loveWindow.style.width = '100%';
+            loveWindow.style.height = '100%';
+            loveWindow.style.backgroundColor = 'rgba(0, 0, 0, 0.92)';
+            loveWindow.style.zIndex = '10000';
+            loveWindow.style.display = 'flex';
+            loveWindow.style.justifyContent = 'center';
+            loveWindow.style.alignItems = 'center';
+            loveWindow.style.padding = '20px';
+            
+            const loveContent = document.createElement('div');
+            loveContent.style.backgroundColor = 'rgba(255, 182, 193, 0.95)';
+            loveContent.style.color = '#8a3a62';
+            loveContent.style.padding = '50px';
+            loveContent.style.borderRadius = '30px';
+            loveContent.style.maxWidth = '900px';
+            loveContent.style.maxHeight = '85vh';
+            loveContent.style.overflowY = 'auto';
+            loveContent.style.boxShadow = '0 0 70px rgba(255, 107, 139, 0.9)';
+            loveContent.style.border = '5px solid rgba(255, 255, 255, 0.4)';
+            loveContent.style.fontSize = '20px';
+            loveContent.style.lineHeight = '2';
+            loveContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="color: #ff4d8d; font-size: 3.2rem; margin-bottom: 20px; text-shadow: 2px 2px 0px white;">❤️🌹 الحب كله 🌹❤️</h2>
+                    <div style="font-size: 3.5rem; margin: 25px 0;">🏡👨‍👩‍👧‍👦✨💖</div>
+                </div>
+                <div style="white-space: pre-line; font-weight: 500;">${loveMessage}</div>
+                <div style="text-align: center; margin-top: 50px;">
+                    <button id="closeLove" style="background: linear-gradient(to right, #ff4d8d, #ff66a3); color: white; border: none; padding: 20px 60px; border-radius: 50px; font-size: 22px; cursor: pointer; font-weight: bold; box-shadow: 0 5px 20px rgba(255, 77, 141, 0.5);">أغلق برسالة حب ✨</button>
+                </div>
+            `;
+            
+            loveWindow.appendChild(loveContent);
+            document.body.appendChild(loveWindow);
+            
+            // تأثير قلوب عند فتح النافذة
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    heart.style.color = '#ff4d8d';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.top = `${Math.random() * 100}%`;
+                    heart.style.zIndex = '10001';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.opacity = '0.8';
+                    document.body.appendChild(heart);
+                    
+                    // أنيميشن اختفاء
+                    setTimeout(() => {
+                        heart.style.transition = 'all 1s';
+                        heart.style.opacity = '0';
+                        heart.style.transform = 'scale(0)';
+                        setTimeout(() => heart.remove(), 1000);
+                    }, 500);
+                }, i * 100);
+            }
+            
+            // إغلاق نافذة الحب
+            document.getElementById('closeLove').addEventListener('click', function() {
+                document.body.removeChild(loveWindow);
+                // تشغيل صوت قبلة عند الإغلاق
+                const kissSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-kiss-1415.mp3');
+                kissSound.volume = 0.3;
+                kissSound.play().catch(e => console.log("الصوت يحتاج تفاعل المستخدم"));
+            });
+        });
+        
+        // أنيميشن التمرير
+        function initScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+        
+        // تحميل الصور من مصادر بديلة إذا فشل التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            const fallbackImages = [
+                'https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                'https://images.pexels.com/photos/3772506/pexels-photo-3772506.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                'https://images.pexels.com/photos/207962/pexels-photo-207962.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                'https://images.pexels.com/photos/1624076/pexels-photo-1624076.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                'https://images.pexels.com/photos/3772509/pexels-photo-3772509.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                'https://images.pexels.com/photos/1580271/pexels-photo-1580271.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                'https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                'https://images.pexels.com/photos/1595385/pexels-photo-1595385.jpeg?auto=compress&cs=tinysrgb&w=1000'
+            ];
+            
+            const images = document.querySelectorAll('img');
+            images.forEach((img, index) => {
+                img.onerror = function() {
+                    if (index < fallbackImages.length) {
+                        this.src = fallbackImages[index];
+                    }
+                };
+            });
+        });
+        
+        // تهيئة الأصوات عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            // الحصول على الأصوات المتاحة للنطق
+            if ('speechSynthesis' in window) {
+                speechSynthesis.getVoices();
+            }
+        });
+    </script>
+</body>
+</html>
